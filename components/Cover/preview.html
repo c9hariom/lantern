@@ -1,0 +1,42 @@
+<!-- @dsCard height=320 -->
+<div class="cv">
+  <svg class="cv__art" viewBox="0 0 960 320" aria-hidden="true">
+    <!--
+      blocks: brand slab 200x320 (r-lg corners), ink-inverse pill 176x80, brand-soft field 200x176 (r), glow disc d=80 (the light), card tile 120x120 (r) with a hairline
+      arrangement: one tall slab with satellites; the slab bleeds off the top and bottom, satellites stagger to its right
+      pattern: literal motif "a small warm light" -> a 4x3 grid of small glow discs (d=8) at a 28px pitch on the brand-soft field
+      scales: gaps space-16/space-24, pitch space-28, radii r (20), r-lg (26), pill (999 -> half the short side)
+    -->
+    <rect class="b-brand slab" x="504" y="-26" width="200" height="372"/>
+    <rect class="b-ink" x="728" y="24" width="176" height="80" rx="40"/>
+    <rect class="b-soft field" x="728" y="128" width="208" height="168"/>
+    <g class="b-glow">
+      <circle cx="770" cy="170" r="4"/><circle cx="798" cy="170" r="4"/><circle cx="826" cy="170" r="4"/><circle cx="854" cy="170" r="4"/>
+      <circle cx="770" cy="198" r="4"/><circle cx="798" cy="198" r="4"/><circle cx="826" cy="198" r="4"/><circle cx="854" cy="198" r="4"/>
+      <circle cx="770" cy="226" r="4"/><circle cx="798" cy="226" r="4"/><circle cx="826" cy="226" r="4"/><circle cx="854" cy="226" r="4"/>
+    </g>
+    <circle class="b-glow" cx="604" cy="230" r="40"/>
+    <circle class="b-glowring" cx="604" cy="230" r="54"/>
+    <rect class="b-card tile" x="904" y="-40" width="120" height="120"/>
+  </svg>
+  <div class="cv__text">
+    <h1 class="cv__name">Lantern</h1>
+    <p class="cv__tag">A calm, light design system with one warm accent.</p>
+  </div>
+</div>
+<style>
+  html,body{margin:0;background:var(--bg)}
+  .cv{position:relative;width:960px;height:320px;overflow:hidden;background:var(--bg)}
+  .cv__art{position:absolute;inset:0;width:960px;height:320px}
+  .b-brand{fill:var(--brand)}
+  .b-ink{fill:var(--ink-inverse)}
+  .b-soft{fill:var(--brand-soft)}
+  .b-glow{fill:var(--glow)}
+  .b-glowring{fill:none;stroke:var(--glow);stroke-width:1;opacity:.5}
+  .b-card{fill:var(--card);stroke:var(--line-2);stroke-width:1}
+  .slab{rx:var(--r-lg)}
+  .field,.tile{rx:var(--r)}
+  .cv__text{position:absolute;left:40px;bottom:36px;max-width:440px}
+  .cv__name{margin:0;font:700 104px/.95 var(--font-text);letter-spacing:-.045em;color:var(--tx)}
+  .cv__tag{margin:16px 0 0;font:400 14px/1.4 var(--font-text);color:var(--tx-2)}
+</style>

@@ -1,0 +1,111 @@
+# Lantern
+
+A calm, light design system: a warm off-white page, white cards with hairline borders, near-black text and one warm accent, with a matching dark theme. Plain CSS, no framework, no build step.
+
+First extracted from a production site, [wish2god.com](https://wish2god.com), in December 2026. Some components take their idea from [outbid.lol](https://outbid.lol) (only the pattern, no code or assets; each one says so).
+
+## Quick start
+
+```html
+<html data-theme="light">            <!-- or "dark" -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+
+<button class="btn btn--primary">Get started</button>
+```
+
+- `tokens.css`: every colour (both themes), font, size, space, radius and shadow as CSS custom properties, plus the `@font-face` rules. It's generated from `tokens.json`.
+- `components.css`: the components, built only from those tokens.
+- `fonts/`: Figtree, Marcellus and Amiri (SIL Open Font License). Self-host them next to `tokens.css`.
+- `icons/`: the Lucide icons used in the examples (ISC licence).
+- `examples/index.html`: every component in both themes. Open it in a browser.
+
+To give one part of a page its own colour, set `--accent` and `--soft` to a hue pair: `style="--accent:var(--hue-teal);--soft:var(--hue-teal-soft)"`.
+
+## What it feels like
+
+- **Quiet first.** Most of every screen is `bg`, `card` and text. Colour is earned: one accent (`brand`) for the main action and for first place, nothing else loud.
+- **Hairlines, not shadows.** Cards rest on a 1px `line` drawn as `box-shadow: inset 0 0 0 1px var(--line)`. Shadows (`shadow-2`) appear only on the hero form and on hover.
+- **Round and soft.** Buttons, chips and controls are pills (`pill`). Cards use `r` (20px), hero cards `r-lg` (26px), rows `r-md` (16px).
+- **People's words in a serif.** Anything a person wrote (a post, a quote, a dedication) is set in Marcellus (`--font-serif`). Interface text is Figtree (`--font-text`). The two never swap.
+- **Small warm lights.** The one motif: tiny `glow` dots, used sparingly around hero words and as "lit" markers on rows. Decoration only, never information.
+- **Centred heroes.** Plain words on the page: an eyebrow pill, a heavy display headline with its second line in `brand`, a lede in `tx-2`, real numbers under it. No hero images.
+
+## Colour
+
+| Role | Tokens | Rule |
+| --- | --- | --- |
+| Ground | `bg`, `card`, `fill`, `fill-2` | Page on `bg`; content on `card`; quiet controls on `fill` (hover `fill-2`). |
+| Lines | `line`, `line-2` | `line` around cards and rows; `line-2` for inputs, outline buttons and dashed empty states. |
+| Text | `tx`, `tx-2`, `tx-3`, `placeholder` | Headings and body `tx`; ledes, labels and secondary text `tx-2`; meta and timestamps `tx-3`. |
+| Accent | `brand`, `brand-2`, `brand-soft`, `on-brand` | Primary buttons and #1 places on `brand`; brand-coloured text and links in `brand-2`; tints and halos in `brand-soft`. |
+| Status | `ok`, `warn`, `error-bg`, `error-tx`, `error-line` | Checks and "copied" in `ok`; over-limit and reported in `warn`; form errors in the error box. |
+| Inverse | `ink-inverse`, `on-inverse`, `scrim` | Toasts and the selected chip; `scrim` behind dialogs. |
+| Motif | `glow`, `glow-soft` | Lights and the brief wash on a new row. |
+| Sections | `accent` + `soft`, set from a `hue-*` pair | A section sets `--accent`/`--soft` to its pair. Only its sign, its chip and its reading card take the hue. |
+
+Section hues: `hue-indigo`, `hue-oxblood`, `hue-teal`, `hue-rust`, `hue-ochre`, each with a `-soft` tint. A component shows one section's hue, never several.
+
+**Contrast.** Every text pair in the dark theme passes 4.5:1. Five light-theme values come from the original site and fall below it; each one's usage note says where it's safe:
+
+- `tx-3`: 3.1:1 on `bg`
+- white on `brand`: 3.8:1, so use 15px semibold or larger
+- `brand-2` on `brand-soft`: 4.1:1
+- `ok` on `card`: 4.3:1
+- `hue-ochre` on its tint: 4.2:1
+
+## Type
+
+- **Figtree** (variable, 300–900) for the interface. Headings are heavy (650–700) with tight tracking: `display` at -.04em, titles at -.02 to -.025em.
+- **Marcellus** (400) for people's words and long reading: `quote` (17.5px), `reading` (24px, leading 1.75), `reading-title`, `quote-large`.
+- **Scripts** have their own stacks and generous leading: Amiri for Arabic (included), and system Devanagari, Gurmukhi and Nastaliq fonts (`--font-deva`, `--font-guru`, `--font-urdu`). Never fake a script in the Latin serif.
+- Big type is fluid: `display` clamp(40px, 5.6vw, 68px), `display-small` clamp(32px, 4.4vw, 48px), `block-title` clamp(22px, 2.4vw, 28px). Body drops to 15.5px under 720px.
+- Numbers that change (prices, counts, ranks) use `font-variant-numeric: tabular-nums`.
+
+## Space and layout
+
+- Content width `wrap` (1120px). Page sides fluid 16–28px.
+- Sections start 48–80px apart (`space-48` → `space-80`). Lists use 8px gaps, rows pad 16px, cards 22–24px.
+- Grid columns that hold text are always `minmax(0, 1fr)`; nothing long is `nowrap`. Check every layout down to 320px.
+- Below 1024px, links leave the top bar and the bottom TabBar appears (pad the body by `tabbar-h`). Below 720px, card grids become one column or a sideways scroller.
+
+## Motion
+
+Calm and short:
+
+- Ease: `cubic-bezier(.2,.7,.2,1)`.
+- Hovers and presses: 150–300ms. Buttons scale to .97 on press; cards lift 3px.
+- A hero's words rise in over up to 700ms.
+- Respect `prefers-reduced-motion`: remove the animation and keep the end state.
+
+## Iconography
+
+Lucide icons (ISC licence): 24px grid, 2px round strokes, drawn in `currentColor` at 15–21px. Icons sit before labels. An icon-only button always has an `aria-label`. Section signs are filled shapes or single characters in the section's hue.
+
+## Voice
+
+Short, warm and plain. Write sentences people can read in one breath: "Write it in a few words." "Saved. Thank you."
+
+- Name actions by what they do: "Get started", "Claim #1 for $26".
+- Show prices and limits up front.
+- No exclamation marks, no hype, no guilt.
+
+## Components
+
+| Group | Components |
+| --- | --- |
+| Actions | Button, IconButton, LinkActions |
+| Navigation | TopBar, TabBar, Chips, Segmented\*, CategoryTray\*, SearchBar\*, ThemeToggle |
+| Hero | Hero, AmountStepper\* |
+| Forms | FormCard, Fields |
+| Content | TopicCard, OfferCard, Steps, ReadingCard |
+| Lists | ItemRow, RankList, Podium\*, Places, Ticker\*, RankTable, EmptyState |
+| Feedback | Toast, ShareMenu, Sheet, Consent\* |
+
+\* The idea comes from outbid.lol.
+
+## Licence
+
+- Code and CSS: MIT (see `LICENSE`).
+- Fonts: SIL Open Font License 1.1 (`fonts/OFL.txt`).
+- Icons: Lucide, ISC (`icons/LICENSE`).
