@@ -1,7 +1,7 @@
 {
   "name": "@c9hariom/lantern",
-  "version": "0.1.0",
-  "description": "A calm, light design system: warm off-white, hairlines, one warm accent, light and dark themes. Plain CSS.",
+  "version": "0.2.0",
+  "description": "A calm, light design system: warm off-white, hairlines, one warm accent, light and dark themes. Plain CSS, with news, podcast and share components.",
   "license": "MIT",
   "type": "module",
   "style": "components.css",
@@ -9,10 +9,12 @@
     "tokens.css",
     "tokens.json",
     "components.css",
+    "share.js",
     "fonts",
     "icons",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "node scripts/gen-tokens.mjs . && node scripts/gen-components.mjs . icons && node scripts/build.mjs"
@@ -30,7 +32,10 @@
     "css",
     "design-tokens",
     "dark-mode",
-    "ui"
+    "ui",
+    "news",
+    "podcast",
+    "share-buttons"
   ],
   "publishConfig": {
     "access": "public"

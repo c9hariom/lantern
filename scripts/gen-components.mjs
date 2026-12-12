@@ -282,6 +282,10 @@ A small card at the bottom left with two equal buttons, Reject first. The layout
 - Equal weight is the point: no brand-coloured Accept.
 - Until the person chooses, analytics run in denied mode.`);
 
+// ---------------- News, Podcast, Sharing (0.2) ----------------
+const { default: addNews } = await import(new URL('gen-news.mjs', import.meta.url).href);
+addNews({ comp, I, extra, hv });
+
 for (const [name, c] of Object.entries(C)) {
   put(`components/${name}/preview.html`, `<!-- @dsCard group="${c.group}" height=${c.height} -->\n<div class="ds-root">\n${c.html}\n</div>\n`);
   put(`components/${name}/README.md`, c.readme + '\n');
@@ -293,4 +297,11 @@ for (const n of names) {
   const svg = icon(n).replace('class="ui-icon" ', 'xmlns="http://www.w3.org/2000/svg" width="24" height="24" ').replace('stroke="currentColor"', 'stroke="#1d1a16"').replace(/ aria-hidden="true" focusable="false"/, '');
   put(`${process.argv[3] || 'assets/Icons'}/${n}.svg`, svg + '\n');
 }
+// more Lucide icons and the brand marks (in their own colours) as files
+const { brands, lucideMore } = await import(new URL('brand-icons.mjs', import.meta.url).href);
+const iconDir = process.argv[3] || 'assets/Icons';
+for (const [n, p] of Object.entries(lucideMore)) put(`${iconDir}/${n}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d1a16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>
+`);
+for (const [n, b] of Object.entries(brands)) put(`${iconDir}/brands/${n}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>${b.title}</title><path fill="#${b.hex}" fill-rule="evenodd" d="${b.d}"/></svg>
+`);
 console.log(Object.keys(C).length, 'components;', names.length, 'icons ->', out);

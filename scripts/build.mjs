@@ -62,6 +62,7 @@ writeFileSync(resolve(root, 'examples/index.html'), `<!doctype html>
 ${cover ? `<div class="ex-cover">${cover}</div>` : ''}
 ${comps.map((d) => { const g = (readFileSync(resolve(dir, d, 'preview.html'), 'utf8').match(/group="([^"]+)"/) || [])[1] || ''; return `<section class="ex-card" id="${d}"><h2>${d}<span>${g}</span></h2>${body(d)}</section>`; }).join('\n')}
 </main>
+<script src="../share.js" defer></script>
 <script>
   const b = document.querySelectorAll('[data-t]');
   const set = (t) => { document.documentElement.dataset.theme = t; b.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.t === t))); localStorage.setItem('lantern-theme', t); };

@@ -34,7 +34,8 @@ Or copy the files in:
 - `tokens.css`: every colour (both themes), font, size, space, radius and shadow as CSS custom properties, plus the `@font-face` rules. It's generated from `tokens.json`.
 - `components.css`: the components, built only from those tokens.
 - `fonts/`: Figtree, Marcellus and Amiri (SIL Open Font License). Self-host them next to `tokens.css`.
-- `icons/`: the Lucide icons used in the examples (ISC licence).
+- `icons/`: the Lucide icons used in the examples (ISC licence), and `icons/brands/` with the share and podcast marks in their own colours (Simple Icons, CC0).
+- `share.js`: wires up every ShareBar: the native share sheet where the browser has one, links for each service, and copy link. About 1 KB, no dependencies.
 - `examples/index.html`: every component in both themes. Open it in a browser.
 
 To give one part of a page its own colour, set `--accent` and `--soft` to a hue pair: `style="--accent:var(--hue-teal);--soft:var(--hue-teal-soft)"`.
@@ -118,6 +119,9 @@ Short, warm and plain. Write sentences people can read in one breath: "Write it 
 | Content | TopicCard, OfferCard, Steps, ReadingCard |
 | Lists | ItemRow, RankList, Podium\*, Places, Ticker\*, RankTable, EmptyState |
 | Feedback | Toast, ShareMenu, Sheet, Consent\* |
+| News | StoryCard, StoryLead, StoryRow, FrontPage, MostRead, BreakingBar, ArticleHeader, ArticleBody, AuthorCard, MediaCard, Newsletter, Pager |
+| Podcast | ShowHeader, EpisodeCard, EpisodeList, AudioPlayer, Chapters |
+| Sharing | ShareBar (with `share.js`) |
 
 \* The idea comes from outbid.lol.
 
@@ -125,8 +129,22 @@ Short, warm and plain. Write sentences people can read in one breath: "Write it 
 
 Bump `version` in `package.json`, commit, then create a GitHub release tagged `v<version>`. The `Publish to npm` workflow publishes it with provenance (npm trusted publishing, no token stored).
 
+## News, podcasts and sharing
+
+Added in 0.2 for news sites:
+
+- **Stories:** a card, a lead, compact rows, a front-page section, Most read, a breaking bar, pagination and a newsletter sign-up. Pictures go in `.thumb` (any `<img>`); without one it draws soft art in the section's hue.
+- **Articles:** a header (breadcrumbs, headline, dek, byline, share, picture with caption), the body in `.prose` (drop cap, pull quote, Read next, tags), an author box and a reading progress bar. The body is in Figtree because articles need bold and italic; deks and pull quotes stay in Marcellus.
+- **Podcasts:** a show header with Listen on Apple Podcasts / Spotify / YouTube / RSS, episode cards and a list, a full player and a mini player, and chapters.
+- **ShareBar:** a horizontal row with the native Share button, WhatsApp, X, Facebook, LinkedIn, Telegram, Reddit (Threads, Bluesky), Email and Copy link, in three styles. Add the script:
+
+```html
+<ul class="sharebar" data-url="https://example.com/story" data-title="Headline">…</ul>
+<script src="share.js" defer></script>
+```
+
 ## Licence
 
 - Code and CSS: MIT (see `LICENSE`).
 - Fonts: SIL Open Font License 1.1 (`fonts/OFL.txt`).
-- Icons: Lucide, ISC (`icons/LICENSE`).
+- Icons: Lucide, ISC (`icons/LICENSE`). Brand marks: Simple Icons, CC0 (LinkedIn drawn for Lantern). Brand names and marks belong to their owners; use each only to link to its service.
