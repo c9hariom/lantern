@@ -3,11 +3,36 @@
   "version": "0.1.0",
   "description": "A calm, light design system: warm off-white, hairlines, one warm accent, light and dark themes. Plain CSS.",
   "license": "MIT",
-  "private": true,
   "type": "module",
   "style": "components.css",
-  "files": ["tokens.css", "tokens.json", "components.css", "fonts", "icons", "README.md", "LICENSE"],
+  "files": [
+    "tokens.css",
+    "tokens.json",
+    "components.css",
+    "fonts",
+    "icons",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "node scripts/gen-tokens.mjs . && node scripts/gen-components.mjs . icons && node scripts/build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/c9hariom/lantern.git"
+  },
+  "homepage": "https://c9hariom.github.io/lantern/",
+  "bugs": {
+    "url": "https://github.com/c9hariom/lantern/issues"
+  },
+  "keywords": [
+    "design-system",
+    "css",
+    "design-tokens",
+    "dark-mode",
+    "ui"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -4,6 +4,8 @@ A calm, light design system: a warm off-white page, white cards with hairline bo
 
 First extracted from a production site, [wish2god.com](https://wish2god.com), in December 2026. Some components take their idea from [outbid.lol](https://outbid.lol) (only the pattern, no code or assets; each one says so).
 
+**See every component, light and dark:** https://c9hariom.github.io/lantern/
+
 ## Quick start
 
 ```html
