@@ -1,0 +1,30 @@
+name: Publish to npm
+
+# Runs when a GitHub release is published. Uses npm trusted publishing (OIDC):
+# no npm token is stored in this repo. Set it up once on npmjs.com:
+# package @c9hariom/lantern > Settings > Trusted publisher > GitHub Actions,
+# user c9hariom, repository lantern, workflow publish.yml.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - name: Check the tag matches package.json
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "v$v" = "${{ github.event.release.tag_name }}" ] || { echo "Tag ${{ github.event.release.tag_name }} != package.json v$v"; exit 1; }
+      - run: npm run build && git diff --exit-code
+      - run: npm publish

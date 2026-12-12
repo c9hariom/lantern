@@ -1,5 +1,7 @@
 # Lantern
 
+[![npm](https://img.shields.io/npm/v/@c9hariom/lantern)](https://www.npmjs.com/package/@c9hariom/lantern) [![licence](https://img.shields.io/badge/licence-MIT-d4613a)](LICENSE) [![demo](https://img.shields.io/badge/demo-light%20%26%20dark-1d1a16)](https://c9hariom.github.io/lantern/)
+
 A calm, light design system: a warm off-white page, white cards with hairline borders, near-black text and one warm accent, with a matching dark theme. Plain CSS, no framework, no build step.
 
 First extracted from a production site, [wish2god.com](https://wish2god.com), in December 2026. Some components take their idea from [outbid.lol](https://outbid.lol) (only the pattern, no code or assets; each one says so).
@@ -7,6 +9,19 @@ First extracted from a production site, [wish2god.com](https://wish2god.com), in
 **See every component, light and dark:** https://c9hariom.github.io/lantern/
 
 ## Quick start
+
+```sh
+npm i @c9hariom/lantern
+```
+
+Then link `node_modules/@c9hariom/lantern/tokens.css` and `components.css` (the fonts load from beside `tokens.css`). Or use a CDN with no install:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@c9hariom/lantern@0.1/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@c9hariom/lantern@0.1/components.css">
+```
+
+Or copy the files in:
 
 ```html
 <html data-theme="light">            <!-- or "dark" -->
@@ -105,6 +120,10 @@ Short, warm and plain. Write sentences people can read in one breath: "Write it 
 | Feedback | Toast, ShareMenu, Sheet, Consent\* |
 
 \* The idea comes from outbid.lol.
+
+## Releasing
+
+Bump `version` in `package.json`, commit, then create a GitHub release tagged `v<version>`. The `Publish to npm` workflow publishes it with provenance (npm trusted publishing, no token stored).
 
 ## Licence
 
