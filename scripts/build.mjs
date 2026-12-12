@@ -33,7 +33,7 @@ writeFileSync(resolve(root, 'tokens.css'), css);
 
 // examples page
 const dir = resolve(root, 'components');
-const comps = readdirSync(dir).filter((d) => existsSync(resolve(dir, d, 'preview.html')) && d !== 'Cover');
+const comps = readdirSync(dir).filter((d) => existsSync(resolve(dir, d, 'preview.html')) && d !== 'Cover').sort();
 const body = (d) => readFileSync(resolve(dir, d, 'preview.html'), 'utf8').replace(/^<!--.*-->\n/, '');
 const cover = existsSync(resolve(dir, 'Cover/preview.html')) ? body('Cover') : '';
 mkdirSync(resolve(root, 'examples'), { recursive: true });
