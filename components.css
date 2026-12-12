@@ -1,6 +1,6 @@
 /* Lantern: component styles. Load after tokens.css; every value is a token or derived from one.
    First extracted from a production site (Dec 2026). Patterns marked "outbid.lol-style" take only the idea
-   from outbid.lol (no code or assets): .stepper, .podium, .ticker, .rankdiv, .sechead, .tray, .seg, .searchbar, .consent. */
+   from outbid.lol (no code or assets): .stepper, .podium, .ticker, .rankdiv, .sechead, .tray, .seg, .searchbar, .consent, .toploader. */
 /* Brand marks in the share and listen buttons are Simple Icons (CC0); brand names and marks belong to their owners. */
 
 /* ---------- base ---------- */
@@ -598,5 +598,15 @@ a:hover .thumb__play{scale:1.06}
 .sharebar--brand .share--email,.sharebar--brand .share--copy{background:var(--fill);color:var(--tx)}
 .share__count{margin-left:6px;color:var(--tx-3);font:600 13.5px var(--font-text);font-variant-numeric:tabular-nums}
 .share--email:hover,.share--copy:hover{background:var(--fill-2);color:var(--tx)}
+
+/* ---------- top loader: a 3px bar at the very top while a page loads (loader.js). Idea from outbid.lol. ---------- */
+.toploader{position:fixed;inset:0 0 auto;z-index:9999;height:3px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.toploader.is-on{opacity:1}
+.toploader.is-done{opacity:0;transition-delay:.15s}
+.toploader__bar{position:absolute;inset:0;background:var(--brand);transform:translateX(-100%);transition:transform .2s linear;will-change:transform}
+.toploader__bar::after{content:"";position:absolute;right:0;top:0;width:96px;height:100%;box-shadow:0 0 10px var(--brand),0 0 4px var(--brand);opacity:.9;transform:rotate(2deg) translateY(-2px)}
+.toploader--static{position:absolute}
+.toploader--thick{height:4px}
+@media (prefers-reduced-motion:reduce){.toploader__bar{transition:none}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

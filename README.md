@@ -4,8 +4,6 @@
 
 A calm, light design system: a warm off-white page, white cards with hairline borders, near-black text and one warm accent, with a matching dark theme. Plain CSS, no framework, no build step.
 
-First extracted from a production site, [wish2god.com](https://wish2god.com), in December 2026. Some components take their idea from [outbid.lol](https://outbid.lol) (only the pattern, no code or assets; each one says so).
-
 **See every component, light and dark:** https://c9hariom.github.io/lantern/
 
 ## Quick start
@@ -35,6 +33,7 @@ Or copy the files in:
 - `components.css`: the components, built only from those tokens.
 - `fonts/`: Figtree, Marcellus and Amiri (SIL Open Font License). Self-host them next to `tokens.css`.
 - `icons/`: the Lucide icons used in the examples (ISC licence), and `icons/brands/` with the share and podcast marks in their own colours (Simple Icons, CC0).
+- `loader.js`: the slim loading bar at the top of the page: `Lantern.loader.start()` / `.done()`, or `data-auto` to run it on every page change of a server-rendered site.
 - `share.js`: wires up every ShareBar: the native share sheet where the browser has one, links for each service, and copy link. About 1 KB, no dependencies.
 - `examples/index.html`: every component in both themes. Open it in a browser.
 
@@ -118,12 +117,12 @@ Short, warm and plain. Write sentences people can read in one breath: "Write it 
 | Forms | FormCard, Fields |
 | Content | TopicCard, OfferCard, Steps, ReadingCard |
 | Lists | ItemRow, RankList, Podium\*, Places, Ticker\*, RankTable, EmptyState |
-| Feedback | Toast, ShareMenu, Sheet, Consent\* |
+| Feedback | Toast, ShareMenu, Sheet, Consent\*, TopLoader\* (with `loader.js`) |
 | News | StoryCard, StoryLead, StoryRow, FrontPage, MostRead, BreakingBar, ArticleHeader, ArticleBody, AuthorCard, MediaCard, Newsletter, Pager |
 | Podcast | ShowHeader, EpisodeCard, EpisodeList, AudioPlayer, Chapters |
 | Sharing | ShareBar (with `share.js`) |
 
-\* The idea comes from outbid.lol.
+\* The idea comes from outbid.lol (see Credits).
 
 ## Releasing
 
@@ -148,3 +147,10 @@ Added in 0.2 for news sites:
 - Code and CSS: MIT (see `LICENSE`).
 - Fonts: SIL Open Font License 1.1 (`fonts/OFL.txt`).
 - Icons: Lucide, ISC (`icons/LICENSE`). Brand marks: Simple Icons, CC0 (LinkedIn drawn for Lantern). Brand names and marks belong to their owners; use each only to link to its service.
+
+## Credits
+
+- **[Wish2God](https://wish2god.com):** Lantern was first extracted from its light design in December 2026: the colours, type, spacing and the first components.
+- **[outbid.lol](https://outbid.lol):** the ideas behind the components marked \* above (AmountStepper, Podium, Ticker, CategoryTray, Segmented, SearchBar, Consent, TopLoader) and the rank divider and section head styles. Only the patterns were borrowed; no code or assets were copied.
+- **Fonts:** Figtree (Erik Kennedy), Marcellus (Astigmatic), Amiri (Khaled Hosny), via Fontsource.
+- **Icons:** [Lucide](https://lucide.dev) and [Simple Icons](https://simpleicons.org).

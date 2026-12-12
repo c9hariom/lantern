@@ -184,4 +184,16 @@ A horizontal row of round share buttons. It wraps to a second line on narrow scr
 - Every button has an \`aria-label\` ("Share on WhatsApp") and a \`title\`. The marks are decorative (\`aria-hidden\`).
 - Brand marks come from Simple Icons (CC0); LinkedIn is drawn for Lantern. Use each mark only to link to its service, in its own colour or in one neutral colour.
 - In dark mode, X and Threads turn white instead of black.`);
+  // ---------------- Top loader ----------------
+  comp('TopLoader', 'Feedback', 230, `<style>@keyframes lt-demo{0%{transform:translateX(-100%)}10%{transform:translateX(-80%)}45%{transform:translateX(-42%)}75%{transform:translateX(-14%)}88%{transform:translateX(0)}100%{transform:translateX(0)}}@keyframes lt-demo-fade{0%,86%{opacity:1}96%,100%{opacity:0}}.lt-demo .toploader{opacity:1;animation:lt-demo-fade 3.2s infinite}.lt-demo .toploader__bar{animation:lt-demo 3.2s cubic-bezier(.3,.6,.4,1) infinite}</style>
+<div class="ds-col" style="max-width:760px">
+  <div style="position:relative;border-radius:var(--r-md);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg)"><div class="toploader toploader--static is-on" style="opacity:1"><span class="toploader__bar" style="transform:translateX(-36%)"></span></div><div style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font:700 17px var(--font-text);letter-spacing:-.02em">Lantern<span style="margin-left:auto;font:500 13px var(--font-text);color:var(--tx-3)">64%</span></div><div style="padding:16px;color:var(--tx-3);font-size:14px">Loading the next page…</div></div>
+  <div class="lt-demo" style="position:relative;border-radius:var(--r-md);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg)"><div class="toploader toploader--static"><span class="toploader__bar"></span></div><div style="padding:14px 16px;font:500 13px var(--font-text);color:var(--tx-3)">Animated: start → creep → done → fade</div></div>
+</div>`, `# TopLoader
+A 3px \`brand\` bar fixed to the very top edge of the window while the next page or data loads, with a soft glow at its leading end. It moves quickly at first, slows near 90% and waits there, then runs to the end and fades out when the load finishes. The idea comes from outbid.lol.
+
+- **loader.js** (in this package) adds the bar for you: \`Lantern.loader.start()\`, \`.set(0.4)\` and \`.done()\`. Call them around \`fetch\` or route changes in an app.
+- For server-rendered sites, load it with \`data-auto\`: \`<script src="loader.js" data-auto defer></script>\`. It starts on clicks to links on the same site and on form submits, and finishes when the next page shows (including back/forward). Add \`data-noloader\` to a link to skip it.
+- It sits above everything (\`z-index: 9999\`), never takes clicks, and is a \`progressbar\` with \`aria-valuenow\`. Under reduced motion it jumps instead of sliding.
+- \`toploader--thick\` makes it 4px; \`toploader--static\` places it inside a box (for previews).`);
 }

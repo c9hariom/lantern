@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (12 Dec 2026)
+
+- TopLoader: a 3px loading bar at the very top of the page, and loader.js (`Lantern.loader.start()`, `.set()`, `.done()`, or `data-auto` for server-rendered sites).
+- README: credits moved to a Credits section at the end.
+
 ## 0.2.0 (12 Dec 2026)
 
 - News: StoryCard, StoryLead, StoryRow, FrontPage, MostRead, BreakingBar, ArticleHeader, ArticleBody, AuthorCard, MediaCard, Newsletter, Pager, and a reading progress bar.

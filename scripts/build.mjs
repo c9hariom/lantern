@@ -56,6 +56,7 @@ writeFileSync(resolve(root, 'examples/index.html'), `<!doctype html>
 </style>
 <body>
 <div class="ex-bar"><strong>Lantern</strong>
+  <button class="btn btn--ghost btn--sm" type="button" onclick="Lantern.loader.start();setTimeout(Lantern.loader.done,1800)">Test top loader</button>
   <div class="themetoggle" role="group" aria-label="Theme"><button aria-pressed="true" data-t="light" aria-label="Light"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button aria-pressed="false" data-t="dark" aria-label="Dark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
 </div>
 <main class="ex">
@@ -63,6 +64,7 @@ ${cover ? `<div class="ex-cover">${cover}</div>` : ''}
 ${comps.map((d) => { const g = (readFileSync(resolve(dir, d, 'preview.html'), 'utf8').match(/group="([^"]+)"/) || [])[1] || ''; return `<section class="ex-card" id="${d}"><h2>${d}<span>${g}</span></h2>${body(d)}</section>`; }).join('\n')}
 </main>
 <script src="../share.js" defer></script>
+<script src="../loader.js" defer></script>
 <script>
   const b = document.querySelectorAll('[data-t]');
   const set = (t) => { document.documentElement.dataset.theme = t; b.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.t === t))); localStorage.setItem('lantern-theme', t); };
