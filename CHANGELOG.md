@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (14 Dec 2026)
+
+- FollowBar: links to the site's own social accounts, as pill buttons with the service's mark and a label; `follow--sm` for footers, `follow--center` and `follow--inverse` for end-of-page cards. Plain links, no widgets or tracking scripts.
+- VideoCard: a 16:9 thumbnail with a play button in the corner and the length, then a two-line title and a two-line summary; the whole card is one link. `videogrid` lays them out in columns of at least 280px.
+
 ## 0.5.0 (13 Dec 2026)
 
 - Footer: the wordmark and one line, up to four link columns, and a base line; two columns on phones; `foot--tabbar` clears the TabBar.

@@ -184,6 +184,45 @@ A horizontal row of round share buttons. It wraps to a second line on narrow scr
 - Every button has an \`aria-label\` ("Share on WhatsApp") and a \`title\`. The marks are decorative (\`aria-hidden\`).
 - Brand marks come from Simple Icons (CC0); LinkedIn is drawn for Lantern. Use each mark only to link to its service, in its own colour or in one neutral colour.
 - In dark mode, X and Threads turn white instead of black.`);
+  comp('FollowBar', 'Sharing', 330, `<div class="ds-col" style="max-width:760px">
+  <div class="follow"><p class="follow__label">Get our stories in your feed</p><ul class="follow__list">
+    <li><a class="follow__btn" href="#" target="_blank" rel="me noopener" aria-label="Follow on X (@lantern)">${brand('x')}<span>Follow on X</span></a></li>
+    <li><a class="follow__btn" href="#" target="_blank" rel="me noopener" aria-label="Follow on Facebook">${brand('facebook')}<span>Follow on Facebook</span></a></li>
+  </ul></div>
+  <div class="follow follow--sm"><p class="follow__label">Follow us</p><ul class="follow__list">
+    <li><a class="follow__btn" href="#" target="_blank" rel="me noopener" aria-label="Follow on X">${brand('x')}<span>X</span></a></li>
+    <li><a class="follow__btn" href="#" target="_blank" rel="me noopener" aria-label="Follow on Facebook">${brand('facebook')}<span>Facebook</span></a></li>
+    <li><a class="follow__btn" href="#" target="_blank" rel="me noopener" aria-label="Follow on YouTube">${brand('youtube')}<span>YouTube</span></a></li>
+  </ul></div>
+  <div style="padding:26px 20px;border-radius:24px;background:var(--ink-inverse);color:var(--on-inverse)"><div class="follow follow--center follow--inverse"><p class="follow__label">Follow us to catch the next update first</p><ul class="follow__list">
+    <li><a class="follow__btn" href="#" target="_blank" rel="me noopener" aria-label="Follow on X">${brand('x')}<span>Follow on X</span></a></li>
+    <li><a class="follow__btn" href="#" target="_blank" rel="me noopener" aria-label="Follow on Facebook">${brand('facebook')}<span>Follow on Facebook</span></a></li>
+  </ul></div></div>
+</div>`, `# FollowBar
+Links to the site's own social accounts: pill buttons with the service's mark and a label, under one short line. Use ShareBar to share a page, and FollowBar to follow the people who publish it.
+
+- **Markup:** \`follow\` holds an optional \`follow__label\` (one line, such as "Get our stories in your feed") and a \`follow__list\` of \`follow__btn\` links, each a brand mark and a label ("Follow on X", or just "X" in tight places).
+- **Plain links, no widgets.** The services' own follow buttons load heavy scripts and track readers. A link opens the profile in a new tab (\`target="_blank" rel="me noopener"\`); on phones it usually opens the app, where following is one tap. \`rel="me"\` also tells some services the account belongs to the site.
+- **Styles:** default; \`follow--sm\` for footers; \`follow--center\` for end-of-page cards; \`follow--inverse\` on an inverse (\`ink-inverse\`) background, where the label turns light. Set \`--follow-label\` to give the label another colour.
+- **Where:** the footer, the end of a story (under the ShareBar), and the "you're caught up" card at the end of a list.
+- Each link has an \`aria-label\` that names the service and, where it helps, the handle. The marks are decorative (\`aria-hidden\`).
+- List the same accounts in schema.org \`sameAs\` on the home page, and the X handle in \`twitter:site\`.`);
+
+  // ---------------- Video card ----------------
+  const vthumb = (h, len, title) => `<span class="videocard__thumb" style="${hv(h)}"><span class="videocard__play" aria-hidden="true">${I('play')}</span><span class="videocard__len"><span class="vh">Length </span>${len}</span></span>`;
+  comp('VideoCard', 'Podcast', 470, `<div class="ds-col" style="max-width:820px"><ul class="videogrid">
+  <li class="videocard">${vthumb('rust', '4:12')}<div class="videocard__body"><p class="videocard__kicker">India</p><h3 class="videocard__title"><a href="#">Why millet came back to the city table</a></h3><p class="videocard__text">Meera visits three farms and one very busy market stall, and asks why a grain nobody sold ten years ago now runs out by noon.</p></div></li>
+  <li class="videocard">${vthumb('teal', '38:05')}<div class="videocard__body"><p class="videocard__kicker" style="${hv('teal')}">Health</p><h3 class="videocard__title"><a href="#">The heat plan is a lovely PDF</a></h3><p class="videocard__text">Cities wrote plans for 45°C summers. Few put money behind them.</p></div></li>
+  <li class="videocard"><span class="videocard__thumb">${L('headphones').replace('ui-icon"', 'ui-icon" style="fill:none;stroke:currentColor"')}</span><div class="videocard__body"><h3 class="videocard__title"><a href="#">An episode without a thumbnail yet</a></h3><p class="videocard__text">The thumbnail falls back to a quiet icon on the fill colour.</p></div></li>
+</ul></div>`, `# VideoCard
+One episode or video, the way video sites show them: a 16:9 thumbnail with a play button in the corner and the length, then the title and two lines of summary. The whole card is one link.
+
+- **Markup:** \`videocard\` holds \`videocard__thumb\` (an \`<img>\`, or an icon while there is none), \`videocard__play\` (bottom start, a \`brand\` circle with a soft halo that grows on hover), \`videocard__len\` (bottom end, a dark badge with tabular numbers), then \`videocard__body\` with an optional \`videocard__kicker\`, the \`videocard__title\` link and \`videocard__text\`.
+- **One link:** the title's \`<a>\` stretches over the card (\`::after\`), so the whole card is tappable and screen readers hear one link. The play circle is decorative; a focus ring goes round the card.
+- **Text:** the title and the summary each stop at two lines. The kicker takes the local \`accent\` (a section hue) or \`brand\`.
+- **Grid:** \`videogrid\` lays cards in columns of at least 280px, one column on phones.
+- **Images:** 16:9 at 1600×900, shown with \`srcset\` (a 640px copy for cards) and \`loading="lazy"\`. Keep text inside the middle of the image, clear of the play button and the badge.`);
+
   // ---------------- Top loader ----------------
   comp('TopLoader', 'Feedback', 230, `<style>@keyframes lt-demo{0%{transform:translateX(-100%)}10%{transform:translateX(-80%)}45%{transform:translateX(-42%)}75%{transform:translateX(-14%)}88%{transform:translateX(0)}100%{transform:translateX(0)}}@keyframes lt-demo-fade{0%,86%{opacity:1}96%,100%{opacity:0}}.lt-demo .toploader{opacity:1;animation:lt-demo-fade 3.2s infinite}.lt-demo .toploader__bar{animation:lt-demo 3.2s cubic-bezier(.3,.6,.4,1) infinite}</style>
 <div class="ds-col" style="max-width:760px">

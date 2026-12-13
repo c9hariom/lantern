@@ -123,8 +123,8 @@ Short, warm and plain. Write sentences people can read in one breath: "Write it 
 | Lists | ItemRow, RankList, Podium\*, Places, Ticker\*, RankTable, EmptyState |
 | Feedback | Toast, ShareMenu, Sheet, Consent\*, TopLoader\* (with `loader.js`), Prompt, Note |
 | News | StoryCard, StoryLead, StoryRow, FrontPage, MostRead, BreakingBar, ArticleHeader, ArticleBody, Sources, AuthorCard, MediaCard, Newsletter, Pager |
-| Podcast | ShowHeader, EpisodeCard, EpisodeList, AudioPlayer, Chapters |
-| Sharing | ShareBar (with `share.js`) |
+| Podcast | ShowHeader, EpisodeCard, EpisodeList, VideoCard, AudioPlayer, Chapters |
+| Sharing | ShareBar (with `share.js`), FollowBar |
 
 \* The idea comes from outbid.lol (see Credits).
 
