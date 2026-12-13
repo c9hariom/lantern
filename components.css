@@ -639,6 +639,37 @@ a:hover .thumb__play{scale:1.06}
 /* ---------- note: one quiet line, e.g. "This page is only in English" ---------- */
 .note{margin:0;padding:10px 14px;border-radius:var(--r-sm);background:var(--fill);color:var(--tx-2);font-size:14.5px;line-height:1.45}
 
+/* ---------- footer: wordmark and one line, up to four link columns, a base line ---------- */
+.foot{border-top:1px solid var(--line);padding-block:var(--space-48);color:var(--tx-2);font-size:14.5px}
+.foot__grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.foot__about p{margin:8px 0 0;max-width:36ch}
+.foot__col h2{margin:0 0 10px;font:600 13.5px/1.4 var(--font-text);color:var(--tx-3)}
+.foot__col ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot a{color:var(--tx-2);text-decoration:none}
+.foot a:hover{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
+.foot .brand{color:var(--tx)}
+.foot .brand:hover{text-decoration:none}
+.foot__base{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:var(--space-28);padding-top:18px;border-top:1px solid var(--line);color:var(--tx-3);font-size:13.5px}
+.foot__base small{font-size:inherit;margin-inline-end:auto}
+.foot__base a{color:var(--tx-3)}
+@media (max-width:720px){.foot__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot__about{grid-column:1/-1}}
+@media (max-width:1023px){.foot--tabbar{padding-bottom:calc(var(--space-48) + var(--tabbar-h) + env(safe-area-inset-bottom))}}
+
+/* ---------- sources: a dotted underline on a fact with a source, and the numbered list at the end ---------- */
+.cite{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--tx-3);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.cite:hover{text-decoration-style:solid;text-decoration-color:var(--brand)}
+.cite sup{margin-inline-start:2px;font-size:.62em;font-weight:700;color:var(--tx-3)}
+.sources__text{margin:0;font-size:17px;line-height:1.6}
+.sources{max-width:680px}
+.sources h2,.sources h3{margin:0 0 4px;font:700 22px/1.2 var(--font-text);letter-spacing:-.02em}
+.sources>p{margin:0 0 14px;color:var(--tx-2);font-size:15px}
+.sources ol{margin:0;padding-inline-start:22px;display:grid;gap:10px}
+.sources li{padding:4px 6px;margin-inline-start:-6px;border-radius:8px}
+.sources li::marker{color:var(--tx-3);font-variant-numeric:tabular-nums}
+.sources li:target,.sources li.is-focus{background:var(--fill)}
+.sources a{font-weight:600;color:var(--tx);text-decoration-color:var(--brand);text-underline-offset:3px}
+.sources small{display:block;color:var(--tx-3);font-size:13.5px}
+
 /* ---------- right to left (dir="rtl"): the layout uses start/end; these few things mirror by hand ---------- */
 [dir=rtl] .ui-icon--dir{scale:-1 1}
 [dir=rtl] .toploader{scale:-1 1}

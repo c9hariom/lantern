@@ -116,13 +116,13 @@ Short, warm and plain. Write sentences people can read in one breath: "Write it 
 | Group | Components |
 | --- | --- |
 | Actions | Button, IconButton, LinkActions |
-| Navigation | TopBar, TabBar, Chips, Segmented\*, CategoryTray\*, SearchBar\*, ThemeToggle, LangMenu |
+| Navigation | TopBar, TabBar, Chips, Segmented\*, CategoryTray\*, SearchBar\*, ThemeToggle, LangMenu, Footer |
 | Hero | Hero, AmountStepper\* |
 | Forms | FormCard, Fields |
 | Content | TopicCard, OfferCard, Steps, ReadingCard |
 | Lists | ItemRow, RankList, Podium\*, Places, Ticker\*, RankTable, EmptyState |
 | Feedback | Toast, ShareMenu, Sheet, Consent\*, TopLoader\* (with `loader.js`), Prompt, Note |
-| News | StoryCard, StoryLead, StoryRow, FrontPage, MostRead, BreakingBar, ArticleHeader, ArticleBody, AuthorCard, MediaCard, Newsletter, Pager |
+| News | StoryCard, StoryLead, StoryRow, FrontPage, MostRead, BreakingBar, ArticleHeader, ArticleBody, Sources, AuthorCard, MediaCard, Newsletter, Pager |
 | Podcast | ShowHeader, EpisodeCard, EpisodeList, AudioPlayer, Chapters |
 | Sharing | ShareBar (with `share.js`) |
 

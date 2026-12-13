@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Footer: the wordmark and one line, up to four link columns, and a base line; two columns on phones; `foot--tabbar` clears the TabBar.
+- Sources: `cite` puts a dotted underline and a number on a fact with a source; `sources` is the numbered list at the end of a story (works inside a Sheet too).
+
 ## 0.4.0 (13 Dec 2026)
 
 - LangMenu: a language switch for the TopBar (the Lucide `languages` icon and a two-letter code, opening a list; no script needed).

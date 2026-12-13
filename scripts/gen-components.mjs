@@ -308,6 +308,47 @@ A small card that slides up into the bottom corner (inline end) to offer one cho
 comp('Note', 'Feedback', 110, `<div class="ds-stage" style="max-width:560px"><p class="note">Esta página solo está disponible en inglés.</p></div>`, `# Note
 One quiet line on a \`fill\` background, for something worth knowing but not a warning: "This page is only in English", "Prices include tax". Keep it to a sentence.`);
 
+// ---------------- Footer and Sources (0.5) ----------------
+comp('Footer', 'Navigation', 330, `<footer class="foot" style="padding-inline:20px">
+  <div class="foot__grid">
+    <div class="foot__about">
+      <a class="brand" href="#"><span>Lan<b>t</b>ern</span></a>
+      <p>Small notes on design, writing and health, every weekday.</p>
+    </div>
+    <nav class="foot__col" aria-labelledby="f-sections"><h2 id="f-sections">Sections</h2><ul>${hues.slice(0, 4).map(([, n]) => `<li><a href="#">${n}</a></li>`).join('')}</ul></nav>
+    <nav class="foot__col" aria-labelledby="f-more"><h2 id="f-more">More</h2><ul><li><a href="#">Podcast</a></li><li><a href="#">Newsletter</a></li><li><a href="#">RSS</a></li></ul></nav>
+    <nav class="foot__col" aria-labelledby="f-about"><h2 id="f-about">About</h2><ul><li><a href="#">About us</a></li><li><a href="#">Corrections</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></nav>
+  </div>
+  <div class="foot__base"><small>© 2026 Lantern. Free to read.</small><a href="#">Terms</a></div>
+</footer>`, `# Footer
+The end of every page: the wordmark with one line about the site, then up to four columns of links, and a base line for the copyright.
+
+- \`foot\` sits on \`bg\` with a hairline on top. Inside, wrap it in your page width.
+- \`foot__about\` holds the wordmark and one sentence (36 characters a line at most).
+- Each \`foot__col\` is a \`<nav>\` with a short sentence-case heading in \`tx-3\` and a list of links in \`tx-2\` that turn \`tx\` and underline on hover.
+- Below 720px the about block spans the width and the columns sit two by two.
+- \`foot__base\` holds the copyright and one or two small links, in \`tx-3\`.
+- With a TabBar, add \`foot--tabbar\` so the last line clears the bar on phones.`);
+
+comp('Sources', 'News', 360, `<div class="ds-col" style="max-width:640px">
+  <p class="sources__text">Most city heat plans have no budget. <a class="cite" href="#source-1">Dozens of cities have written one<sup><span class="vh">source </span>1</sup></a>, but <a class="cite" href="#source-2">few set money aside to run it<sup><span class="vh">source </span>2</sup></a>.</p>
+  <section class="sources" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <p>Where every fact in this story comes from.</p>
+    <ol>
+      <li id="source-1"><a href="#">Heat action plans: a national review</a><small>Example Institute, 2026</small></li>
+      <li id="source-2" class="is-focus"><a href="#">What heat plans cost, city by city</a><small>Example Research</small></li>
+    </ol>
+  </section>
+</div>`, `# Sources
+Show where facts come from: a fact with a source gets a quiet dotted underline and a small number, and the story ends with a numbered list of its sources.
+
+- **In the text:** \`cite\` is a link around the fact, with \`<sup>\` holding the number (and a visually hidden "source" for screen readers). Dotted \`tx-3\` underline; solid \`brand\` on hover. Link it to the matching \`#source-n\`, or to the source itself.
+- **The list:** \`sources\` holds a heading, one line under it, and an \`<ol>\`. Each item is the source's title as a link, with the publisher in a \`<small>\` under it. Give each item \`id="source-n"\`.
+- The item a reader jumped to (\`:target\`, or \`is-focus\` from script) gets a \`fill\` background.
+- The same list works inside a Sheet, for showing a story's sources without leaving the page.
+- Call it "Sources", not a clever name: readers should know what it is at a glance.`);
+
 // ---------------- News, Podcast, Sharing (0.2) ----------------
 const { default: addNews } = await import(new URL('gen-news.mjs', import.meta.url).href);
 addNews({ comp, I, extra, hv });
