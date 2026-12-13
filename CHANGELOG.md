@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (13 Dec 2026)
 
 - Footer: the wordmark and one line, up to four link columns, and a base line; two columns on phones; `foot--tabbar` clears the TabBar.
 - Sources: `cite` puts a dotted underline and a number on a fact with a source; `sources` is the numbered list at the end of a story (works inside a Sheet too).
