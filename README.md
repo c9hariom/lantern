@@ -99,6 +99,10 @@ Calm and short:
 
 Lucide icons (ISC licence): 24px grid, 2px round strokes, drawn in `currentColor` at 15–21px. Icons sit before labels. An icon-only button always has an `aria-label`. Section signs are filled shapes or single characters in the section's hue.
 
+## Right to left
+
+Lantern works in right-to-left languages such as Arabic and Hebrew: set `dir="rtl"` on `<html>` and the layout mirrors, because the components use start and end rather than left and right. Icons that point a direction (arrows, chevrons) need the `ui-icon--dir` class to mirror with it; play buttons, logos and numbers stay as they are. The top loader runs from the right. The examples page has a Right to left switch.
+
 ## Voice
 
 Short, warm and plain. Write sentences people can read in one breath: "Write it in a few words." "Saved. Thank you."
@@ -112,12 +116,12 @@ Short, warm and plain. Write sentences people can read in one breath: "Write it 
 | Group | Components |
 | --- | --- |
 | Actions | Button, IconButton, LinkActions |
-| Navigation | TopBar, TabBar, Chips, Segmented\*, CategoryTray\*, SearchBar\*, ThemeToggle |
+| Navigation | TopBar, TabBar, Chips, Segmented\*, CategoryTray\*, SearchBar\*, ThemeToggle, LangMenu |
 | Hero | Hero, AmountStepper\* |
 | Forms | FormCard, Fields |
 | Content | TopicCard, OfferCard, Steps, ReadingCard |
 | Lists | ItemRow, RankList, Podium\*, Places, Ticker\*, RankTable, EmptyState |
-| Feedback | Toast, ShareMenu, Sheet, Consent\*, TopLoader\* (with `loader.js`) |
+| Feedback | Toast, ShareMenu, Sheet, Consent\*, TopLoader\* (with `loader.js`), Prompt, Note |
 | News | StoryCard, StoryLead, StoryRow, FrontPage, MostRead, BreakingBar, ArticleHeader, ArticleBody, AuthorCard, MediaCard, Newsletter, Pager |
 | Podcast | ShowHeader, EpisodeCard, EpisodeList, AudioPlayer, Chapters |
 | Sharing | ShareBar (with `share.js`) |

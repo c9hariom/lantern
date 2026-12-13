@@ -70,6 +70,8 @@ comp('TopBar', 'Navigation', 140, `<header>
   <div class="top__in">
     <a class="brand" href="#"><span>Lan<b>t</b>ern</span></a>
     <nav class="top__nav"><a href="#">Board</a><a href="#">Topics</a><a href="#" aria-current="page">Saved</a><a href="#">Support</a></nav>
+    <button class="iconbtn" type="button" aria-label="Play music">${I('music-2')}</button>
+    <details class="langmenu"><summary class="langmenu__btn" aria-label="Language: English">${I('languages')}<span class="langmenu__code">EN</span></summary><ul class="langmenu__list" aria-label="Language"><li><a href="#" aria-current="true"><span lang="en">English</span>${I('check')}</a></li><li><a href="#"><span lang="es">Español</span></a></li><li><a href="#"><span lang="hi">हिन्दी</span></a></li><li><a href="#"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="#"><span lang="zh">中文</span></a></li></ul></details>
     <a class="btn btn--primary btn--sm" href="#">${I('plus')} New post</a>
   </div>
   <nav class="subnav">${hues.map(([h, n], i) => `<a href="#" style="${hv(h)}"${i === 2 ? ' aria-current="page"' : ''}>${dot}${n}</a>`).join('')}</nav>
@@ -77,7 +79,8 @@ comp('TopBar', 'Navigation', 140, `<header>
 A sticky bar: the wordmark (one letter in \`brand\`), up to four text links, one primary button, and a row of section chips (\`subnav\`) under it.
 
 - The background is \`bg\` at 86% with a 14px blur; the bottom border appears once the page scrolls.
-- Below 1024px the links hide and the TabBar takes over. Keep one icon at the top right for the link the tab bar doesn't hold.
+- Up to two icons sit just before the primary button, such as sound and the LangMenu. They stay on phones.
+- Below 1024px the links hide and the TabBar takes over. Keep one more icon at the top right for the link the tab bar doesn't hold.
 - Each section chip shows a sign in its own hue. The current one is inverse (\`ink-inverse\`).
 - The wordmark is plain type: Figtree 700 21px, -.03em tracking, one letter in \`brand\`. Swap in your own.`);
 
@@ -282,6 +285,29 @@ A small card at the bottom left with two equal buttons, Reject first. The layout
 - Equal weight is the point: no brand-coloured Accept.
 - Until the person chooses, analytics run in denied mode.`);
 
+// ---------------- Languages (0.4) ----------------
+comp('LangMenu', 'Navigation', 300, `<div class="ds-stage" style="align-items:flex-start">
+  <details class="langmenu" open><summary class="langmenu__btn" aria-label="Language: English">${I('languages')}<span class="langmenu__code">EN</span></summary><ul class="langmenu__list langmenu__list--static" aria-label="Language"><li><a href="#" aria-current="true"><span lang="en">English</span>${I('check')}</a></li><li><a href="#"><span lang="es">Español</span></a></li><li><a href="#"><span lang="hi">हिन्दी</span></a></li><li><a href="#"><span lang="ar" dir="rtl">العربية</span></a></li><li><a href="#"><span lang="zh">中文</span></a></li></ul></details>
+</div>`, `# LangMenu
+A language switch for the TopBar: the Lucide \`languages\` icon and a two-letter code in a round button, which opens a list of languages, each written in its own language. The current one is bold with a \`brand\` tick.
+
+- Built on \`<details>\`/\`<summary>\`, so it opens without script. Close it on Escape and on a click outside if you add script.
+- Each name sits in a span with \`lang\` (and \`dir="rtl"\` for right-to-left languages) so screen readers say the name properly.
+- Below 1024px the code hides and only the icon shows.
+- The list opens toward the inline end and stays inside the page in both directions.
+- For a page that is not translated, say so with a Note in the visitor's language.`);
+
+comp('Prompt', 'Feedback', 200, `<div class="ds-stage"><div class="prompt prompt--static" role="dialog" aria-label="Language"><p class="prompt__q" lang="es">¿Ver este sitio en español?</p><p class="prompt__sub">See this site in Spanish?</p><div class="prompt__actions"><button class="btn btn--primary btn--sm" lang="es">Sí, en español</button><button class="prompt__no">No, gracias<small>Keep English</small></button></div></div></div>`, `# Prompt
+A small card that slides up into the bottom corner (inline end) to offer one choice: the visitor's own language, an app, a new version. A question, a quieter line under it, a primary button and a plain "no".
+
+- Show it once, after the page has settled, and remember the answer. Never stack two.
+- When it offers a language, write the question in that language and the line under it in the current one.
+- It slides 12px up and fades in (add \`is-in\`); no motion with reduced motion. On phones it spans the width above the TabBar.
+- \`prompt--static\` places it in the page flow (for previews).`);
+
+comp('Note', 'Feedback', 110, `<div class="ds-stage" style="max-width:560px"><p class="note">Esta página solo está disponible en inglés.</p></div>`, `# Note
+One quiet line on a \`fill\` background, for something worth knowing but not a warning: "This page is only in English", "Prices include tax". Keep it to a sentence.`);
+
 // ---------------- News, Podcast, Sharing (0.2) ----------------
 const { default: addNews } = await import(new URL('gen-news.mjs', import.meta.url).href);
 addNews({ comp, I, extra, hv });
@@ -292,7 +318,7 @@ for (const [name, c] of Object.entries(C)) {
 }
 
 // ---------------- icons as files (ink #1d1a16; inline them in code with currentColor) ----------------
-const names = ['house', 'list', 'play', 'pause', 'volume-x', 'info', 'plus', 'hand-heart', 'flag', 'x', 'heart-handshake', 'sparkles', 'chevron-up', 'trending-up', 'layout-grid', 'heart', 'shield-check', 'clock', 'arrow-right', 'feather', 'list-filter', 'check', 'eye-off'];
+const names = ['house', 'list', 'play', 'pause', 'volume-x', 'info', 'plus', 'hand-heart', 'flag', 'x', 'heart-handshake', 'sparkles', 'chevron-up', 'trending-up', 'layout-grid', 'heart', 'shield-check', 'clock', 'arrow-right', 'feather', 'list-filter', 'check', 'eye-off', 'volume-2', 'music-2', 'languages'];
 for (const n of names) {
   const svg = icon(n).replace('class="ui-icon" ', 'xmlns="http://www.w3.org/2000/svg" width="24" height="24" ').replace('stroke="currentColor"', 'stroke="#1d1a16"').replace(/ aria-hidden="true" focusable="false"/, '');
   put(`${process.argv[3] || 'assets/Icons'}/${n}.svg`, svg + '\n');

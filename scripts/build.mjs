@@ -47,15 +47,16 @@ writeFileSync(resolve(root, 'examples/index.html'), `<!doctype html>
 <style>
   body{margin:0}
   .ex-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
-  .ex-bar strong{margin-right:auto;font:700 18px var(--font-text);letter-spacing:-.02em}
+  .ex-bar strong{margin-inline-end:auto;font:700 18px var(--font-text);letter-spacing:-.02em}
   .ex{max-width:1000px;margin:0 auto;padding:20px}
   .ex-cover{overflow-x:auto;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:24px}
   .ex-card{margin:0 0 20px;border-radius:var(--r);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
   .ex-card>h2{margin:0;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px var(--font-text);color:var(--tx-2)}
-  .ex-card>h2 span{color:var(--tx-3);font-weight:500;margin-left:8px}
+  .ex-card>h2 span{color:var(--tx-3);font-weight:500;margin-inline-start:8px}
 </style>
 <body>
 <div class="ex-bar"><strong>Lantern</strong>
+  <button class="btn btn--ghost btn--sm" type="button" aria-pressed="false" onclick="const r=document.documentElement;r.dir=r.dir==='rtl'?'ltr':'rtl';this.setAttribute('aria-pressed',String(r.dir==='rtl'))">Right to left</button>
   <button class="btn btn--ghost btn--sm" type="button" onclick="Lantern.loader.start();setTimeout(Lantern.loader.done,1800)">Test top loader</button>
   <div class="themetoggle" role="group" aria-label="Theme"><button aria-pressed="true" data-t="light" aria-label="Light"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button aria-pressed="false" data-t="dark" aria-label="Dark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
 </div>

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 (13 Dec 2026)
+
+- LangMenu: a language switch for the TopBar (the Lucide `languages` icon and a two-letter code, opening a list; no script needed).
+- Prompt: a small card in the bottom corner that offers one choice, such as the visitor's own language.
+- Note: one quiet line on a fill background.
+- Right to left: components.css uses start and end instead of left and right, so `dir="rtl"` mirrors the layout; `ui-icon--dir` mirrors arrow icons; the top loader runs from the right. The examples page has a Right to left switch.
+- TopBar: up to two icons before the primary button (such as sound and language).
+- Icons: `languages`, `volume-2` and `music-2` as files.
+
 ## 0.3.0 (12 Dec 2026)
 
 - TopLoader: a 3px loading bar at the very top of the page, and loader.js (`Lantern.loader.start()`, `.set()`, `.done()`, or `data-auto` for server-rendered sites).
