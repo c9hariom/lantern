@@ -66,6 +66,7 @@ ${comps.map((d) => { const g = (readFileSync(resolve(dir, d, 'preview.html'), 'u
 </main>
 <script src="../share.js" defer></script>
 <script src="../loader.js" defer></script>
+<script src="../community.js" defer></script>
 <script>
   const b = document.querySelectorAll('[data-t]');
   const set = (t) => { document.documentElement.dataset.theme = t; b.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.t === t))); localStorage.setItem('lantern-theme', t); };

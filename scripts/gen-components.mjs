@@ -218,8 +218,8 @@ A white card for a text to read slowly: a short line in the section hue at the t
 
 // ---------------- Lists ----------------
 comp('ItemRow', 'Lists', 260, `<div class="ds-col"><ol class="items">
-  <li class="item"><span class="item__light is-lit"></span><div><p class="item__text">Thank you for keeping the lights on</p><p class="item__meta"><span>Grace</span><span>41 liked this</span><span>7 days left</span></p></div><div class="item__actions"><button class="btn btn--soft" disabled>Liked</button><button class="iconbtn" aria-label="Share">${extra.share}</button></div></li>
-  <li class="item"><span class="item__light"></span><div><p class="item__text">A good week starts with one small thing</p><p class="item__meta"><span>Asha</span><span>12 liked this</span><span>Last day here</span></p></div><div class="item__actions"><button class="btn btn--soft">Like</button><button class="iconbtn" aria-label="Share">${extra.share}</button></div></li>
+  <li class="item"><span class="item__light is-lit"></span><div><p class="item__text">Thank you for keeping the lights on</p><p class="item__meta"><span>Grace</span><span>41 said thank you</span><span>7 days left</span></p></div><div class="item__actions"><button class="btn btn--soft" disabled>Liked</button><button class="iconbtn" aria-label="Share">${extra.share}</button></div></li>
+  <li class="item"><span class="item__light"></span><div><p class="item__text">A good week starts with one small thing</p><p class="item__meta"><span>Asha</span><span>12 said thank you</span><span>Last day here</span></p></div><div class="item__actions"><button class="btn btn--soft">Like</button><button class="iconbtn" aria-label="Share">${extra.share}</button></div></li>
   <li class="item item--new"><span class="item__light"></span><div><p class="item__text">Coffee with an old friend today</p><p class="item__meta"><span>Anonymous</span><span>Just now</span></p></div><div class="item__actions"><button class="btn btn--soft">Like</button></div></li>
 </ol></div>`, `# ItemRow
 One person's words in a row: a small light (lit in \`glow\` once you've acted on it), the words in the serif, a meta line, and the row's actions.
@@ -352,6 +352,10 @@ Show where facts come from: a fact with a source gets a quiet dotted underline a
 // ---------------- News, Podcast, Sharing (0.2) ----------------
 const { default: addNews } = await import(new URL('gen-news.mjs', import.meta.url).href);
 addNews({ comp, I, extra, hv });
+
+// ---------------- Community (0.7) ----------------
+const { default: addCommunity } = await import(new URL('gen-community.mjs', import.meta.url).href);
+addCommunity({ comp, I, extra, hv });
 
 for (const [name, c] of Object.entries(C)) {
   put(`components/${name}/preview.html`, `<!-- @dsCard group="${c.group}" height=${c.height} -->\n<div class="ds-root">\n${c.html}\n</div>\n`);

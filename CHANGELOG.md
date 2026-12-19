@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.0 (19 Dec 2026)
+
+Community components, from Wish2God and Confess2God: what people say to each other, kept kind and anonymous.
+
+- ShapeAvatar: a coloured circle with one plain white mark, seeded per post so one browser can't be followed across a site. No faces, letters or signs. `Lantern.avatar(seed)` and `data-avatar` in the new `community.js`.
+- Reactions: a heart button (`heartbtn`, filled with a small pop when `is-on`) and small icon-and-number counts (`count`) with screen-reader words, hidden at zero.
+- Thread: anonymous replies one level deep, with "Original poster" and "You" tags, a "This reply was hidden" placeholder that keeps its answers, a reply form, and the "Replies are turned off" line.
+- WordCount: `community.js` now drives the existing `paper__count` for any `textarea[data-words]`, with a validity message past the limit.
+- NewsDot: `has-news` puts a small dot on a link (TopBar or TabBar) when there is something new behind it.
+- LoadMore: a real link to the next part that `community.js` turns into a fetch (`{ html, next }`), with a busy state.
+- HelpBox: a warm box that stays on the page for helplines and urgent help.
+- Pager: `pager--compact` (Previous · Page n · Next) for ranked lists.
+- ItemRow example: "said thank you" instead of "liked this".
+
 ## 0.6.0 (14 Dec 2026)
 
 - FollowBar: links to the site's own social accounts, as pill buttons with the service's mark and a label; `follow--sm` for footers, `follow--center` and `follow--inverse` for end-of-page cards. Plain links, no widgets or tracking scripts.

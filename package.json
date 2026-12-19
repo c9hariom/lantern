@@ -1,7 +1,7 @@
 {
   "name": "@c9hariom/lantern",
-  "version": "0.6.0",
-  "description": "A calm, light design system: warm off-white, hairlines, one warm accent, light and dark themes. Plain CSS, with news, podcast and share components.",
+  "version": "0.7.0",
+  "description": "A calm, light design system: warm off-white, hairlines, one warm accent, light and dark themes. Plain CSS, with news, podcast, share and community components.",
   "license": "MIT",
   "type": "module",
   "style": "components.css",
@@ -11,6 +11,7 @@
     "components.css",
     "share.js",
     "loader.js",
+    "community.js",
     "fonts",
     "icons",
     "README.md",
@@ -36,7 +37,8 @@
     "ui",
     "news",
     "podcast",
-    "share-buttons"
+    "share-buttons",
+    "comments"
   ],
   "publishConfig": {
     "access": "public"

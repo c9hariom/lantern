@@ -702,6 +702,70 @@ a:hover .thumb__play{scale:1.06}
 .videocard__text{margin:6px 0 0;color:var(--tx-2);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .videogrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
 
+/* ---------- community (0.7): shape avatars, reactions, threads, word count, news dot, load more, help box ---------- */
+.who{display:inline-flex;align-items:center;gap:7px;min-width:0;color:var(--tx-2);font-weight:600}
+.av{flex:none;display:block;width:28px;height:28px;border-radius:50%}
+.av--sm{width:22px;height:22px}
+.av--lg{width:42px;height:42px}
+.av--gone{background:var(--fill)}
+.count{display:inline-flex;align-items:center;gap:4px;color:var(--tx-3)}
+.count[hidden]{display:none}
+.count .count__icon{width:13px;height:13px}
+.count .count__icon--fill{fill:currentColor;stroke:none}
+.count--link{text-decoration:none}
+.count--link:hover{color:var(--tx)}
+.heartbtn.is-on{color:var(--brand)}
+.heartbtn.is-on .ui-icon{fill:currentColor;animation:lt-pop .45s ease-out}
+.heartbtn:hover:not(:disabled){color:var(--brand)}
+@keyframes lt-pop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.replies{display:block}
+.replies__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.replies__n{color:var(--tx-3);font-weight:600}
+.replies__list,.reply__kids{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.replies__list{margin:10px 0 14px}
+.reply__kids:not(:empty){margin-top:10px}
+.reply{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 14px;background:var(--card);border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line)}
+.reply>.av{width:30px;height:30px}
+.reply--kid{padding:10px 0 0;background:none;box-shadow:none;border-top:1px solid var(--line);border-radius:0;grid-template-columns:22px minmax(0,1fr)}
+.reply--kid>.av{width:22px;height:22px}
+.reply--new{background:var(--glow-soft)}
+.reply__main{min-width:0}
+.reply__who{margin:0 0 3px;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:600;color:var(--tx-2)}
+.reply__op{color:var(--brand)}
+.reply__you{color:var(--tx-3);font-weight:500}
+.reply__text{margin:0;font:400 16.5px/1.45 var(--font-serif);color:var(--tx);overflow-wrap:anywhere}
+.reply__text--gone{font:italic 400 14px/1.45 var(--font-text);color:var(--tx-3)}
+.reply__actions{display:flex;align-items:center;gap:2px;margin-top:4px}
+.reply__actions form{margin:0}
+.reply__actions .iconbtn{width:32px;height:32px}
+.reply__actions .iconbtn svg{width:15px;height:15px}
+.replybtn{font-size:13px;font-weight:600;color:var(--tx-2);text-decoration:none;padding-block:6px;padding-inline:0 8px;margin-inline-end:4px}
+.replybtn:hover{color:var(--tx);text-decoration:underline}
+.replies__more{display:flex;justify-content:center;margin:0 0 16px}
+.replies__off{margin:8px 0 0;color:var(--tx-2)}
+.replyform{display:grid;gap:8px;margin:8px 0 0;padding:16px;background:var(--card);border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line)}
+.replyform .textarea{height:auto;min-height:75px}
+.replyform .hint{margin:0}
+.replyform__to{margin:0;font-size:13px;color:var(--tx-2)}
+.replyform__to[hidden]{display:none}
+.replyform .btn{justify-self:start}
+.has-news{position:relative}
+.has-news::after{content:"";position:absolute;top:2px;inset-inline-end:-9px;width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px var(--bg)}
+.top__nav .has-news::after{top:7px;inset-inline-end:4px}
+.tabbar .has-news::after{top:6px;inset-inline-end:calc(50% - 17px)}
+.loadwrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 0}
+.loadmore[aria-busy=true]{pointer-events:none;color:transparent;position:relative}
+.loadmore[aria-busy=true]::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:var(--tx-3);box-shadow:-12px 0 0 var(--line-2),12px 0 0 var(--line-2);animation:lt-dots 1s infinite linear}
+@keyframes lt-dots{0%,100%{box-shadow:-12px 0 0 var(--tx-3),12px 0 0 var(--line-2)}50%{box-shadow:-12px 0 0 var(--line-2),12px 0 0 var(--tx-3)}}
+.helpbox{padding:18px 20px;border-radius:var(--r-md);background:var(--glow-soft);box-shadow:inset 0 0 0 1px var(--glow);text-align:start}
+.helpbox h2,.helpbox h3{margin:0 0 6px;font:650 18px/1.3 var(--font-text);color:var(--tx)}
+.helpbox p{margin:0;font-size:15px;line-height:1.55;color:var(--tx)}
+.helpbox a{color:var(--tx);font-weight:700;text-decoration-color:var(--glow);text-underline-offset:3px}
+.pager--compact{justify-content:space-between;gap:12px}
+.pager--compact a{display:inline-flex;align-items:center;gap:4px;padding-inline:12px 16px;box-shadow:inset 0 0 0 1px var(--line-2)}
+.pager--compact a[rel=next]{padding-inline:16px 12px}
+.pager--compact .pager__at{min-width:0;color:var(--tx-3);font-weight:500}
+
 /* ---------- right to left (dir="rtl"): the layout uses start/end; these few things mirror by hand ---------- */
 [dir=rtl] .ui-icon--dir{scale:-1 1}
 [dir=rtl] .toploader{scale:-1 1}

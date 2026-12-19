@@ -35,6 +35,7 @@ Or copy the files in:
 - `icons/`: the Lucide icons used in the examples (ISC licence), and `icons/brands/` with the share and podcast marks in their own colours (Simple Icons, CC0).
 - `loader.js`: the slim loading bar at the top of the page: `Lantern.loader.start()` / `.done()`, or `data-auto` to run it on every page change of a server-rendered site.
 - `share.js`: wires up every ShareBar: the native share sheet where the browser has one, links for each service, and copy link. About 1 KB, no dependencies.
+- `community.js`: shape avatars, word counts and Load more for the community components. About 2 KB, no dependencies.
 - `examples/index.html`: every component in both themes. Open it in a browser.
 
 To give one part of a page its own colour, set `--accent` and `--soft` to a hue pair: `style="--accent:var(--hue-teal);--soft:var(--hue-teal-soft)"`.
@@ -116,15 +117,16 @@ Short, warm and plain. Write sentences people can read in one breath: "Write it 
 | Group | Components |
 | --- | --- |
 | Actions | Button, IconButton, LinkActions |
-| Navigation | TopBar, TabBar, Chips, Segmented\*, CategoryTray\*, SearchBar\*, ThemeToggle, LangMenu, Footer |
+| Navigation | TopBar, TabBar, Chips, Segmented\*, CategoryTray\*, SearchBar\*, ThemeToggle, LangMenu, Footer, NewsDot |
 | Hero | Hero, AmountStepper\* |
-| Forms | FormCard, Fields |
+| Forms | FormCard, Fields, WordCount |
 | Content | TopicCard, OfferCard, Steps, ReadingCard |
-| Lists | ItemRow, RankList, Podium\*, Places, Ticker\*, RankTable, EmptyState |
-| Feedback | Toast, ShareMenu, Sheet, Consent\*, TopLoader\* (with `loader.js`), Prompt, Note |
+| Lists | ItemRow, RankList, Podium\*, Places, Ticker\*, RankTable, EmptyState, LoadMore |
+| Feedback | Toast, ShareMenu, Sheet, Consent\*, TopLoader\* (with `loader.js`), Prompt, Note, HelpBox |
 | News | StoryCard, StoryLead, StoryRow, FrontPage, MostRead, BreakingBar, ArticleHeader, ArticleBody, Sources, AuthorCard, MediaCard, Newsletter, Pager |
 | Podcast | ShowHeader, EpisodeCard, EpisodeList, VideoCard, AudioPlayer, Chapters |
 | Sharing | ShareBar (with `share.js`), FollowBar |
+| Community | ShapeAvatar, Reactions, Thread (with `community.js`) |
 
 \* The idea comes from outbid.lol (see Credits).
 
@@ -146,6 +148,22 @@ Added in 0.2 for news sites:
 <script src="share.js" defer></script>
 ```
 
+## Community
+
+Added in 0.7, from Wish2God and Confess2God, for sites where strangers post and answer without accounts:
+
+- **ShapeAvatar:** seed it per post (the post for its writer, a hash of post and device for each replier), so a person looks the same within one thread and different everywhere else.
+- **Reactions:** one main action and one main number; hearts and replies stay small, hide at zero, and never rank a list.
+- **Thread:** replies one level deep, a placeholder for hidden replies, and one quiet line when replies are off.
+- **LoadMore**, **WordCount** and **NewsDot** for the pieces around them, and **HelpBox** for answers that must reach someone now.
+
+```html
+<span data-avatar="w:42"></span>
+<div class="paper"><textarea class="textarea" data-words="40"></textarea><span class="paper__count"></span></div>
+<a class="btn btn--ghost btn--sm loadmore" href="/wall?after=…" data-loadmore="#wall">Show more</a>
+<script src="community.js" defer></script>
+```
+
 ## Licence
 
 - Code and CSS: MIT (see `LICENSE`).
@@ -155,6 +173,7 @@ Added in 0.2 for news sites:
 ## Credits
 
 - **[Wish2God](https://wish2god.com):** Lantern was first extracted from its light design in December 2026: the colours, type, spacing and the first components.
+- **[Confess2God](https://confess2god.com):** its sister site, built on Lantern; the community components in 0.7 (avatars, hearts, replies) were made for both.
 - **[outbid.lol](https://outbid.lol):** the ideas behind the components marked \* above (AmountStepper, Podium, Ticker, CategoryTray, Segmented, SearchBar, Consent, TopLoader) and the rank divider and section head styles. Only the patterns were borrowed; no code or assets were copied.
 - **Fonts:** Figtree (Erik Kennedy), Marcellus (Astigmatic), Amiri (Khaled Hosny), via Fontsource.
 - **Icons:** [Lucide](https://lucide.dev) and [Simple Icons](https://simpleicons.org).
