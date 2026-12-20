@@ -766,6 +766,74 @@ a:hover .thumb__play{scale:1.06}
 .pager--compact a[rel=next]{padding-inline:16px 12px}
 .pager--compact .pager__at{min-width:0;color:var(--tx-3);font-weight:500}
 
+/* ---------- carousel: a row of cards that scrolls sideways (with carousel.js) ---------- */
+.carousel{--carousel-cols:3;--carousel-gap:20px;position:relative}
+.carousel__track{list-style:none;margin:0;padding:4px 2px 8px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--carousel-cols) - 1) * var(--carousel-gap)) / var(--carousel-cols));gap:var(--carousel-gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scrollbar-width:none;overscroll-behavior-x:contain}
+.carousel__track::-webkit-scrollbar{display:none}
+.carousel__track:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:var(--r-sm)}
+.carousel__item{scroll-snap-align:start;min-width:0}
+@media (max-width:900px){.carousel{--carousel-cols:2}}
+@media (max-width:600px){.carousel__track{grid-auto-columns:82%;--carousel-gap:14px}}
+.carousel--2{--carousel-cols:2}
+.carousel--4{--carousel-cols:4}
+.carousel__btn{position:absolute;top:calc(50% - 60px);z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--tx);box-shadow:0 4px 14px rgb(0 0 0 / .12);cursor:pointer}
+.carousel__btn[hidden]{display:none}
+.carousel__btn:hover{background:var(--brand-soft)}
+.carousel__btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.carousel__btn .ui-icon{width:20px;height:20px}
+.carousel__btn--prev{inset-inline-start:-18px}
+.carousel__btn--next{inset-inline-end:-18px}
+@media (max-width:600px),(hover:none){.carousel__btn{display:none}}
+
+/* ---------- shelfhead: a section's heading on a front page ---------- */
+.shelfhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 22px;padding-bottom:14px;border-bottom:2px solid var(--accent,var(--tx))}
+.shelfhead__kicker{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:700 12.5px/1 var(--font-text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent,var(--brand))}
+.shelfhead__title{margin:0;font:400 clamp(28px,3.6vw,38px)/1.08 var(--font-serif)}
+.shelfhead__all{display:inline-flex;align-items:center;gap:6px;flex:none;color:var(--tx);font:600 15px/1.2 var(--font-text);text-decoration:none}
+.shelfhead__all:hover{text-decoration:underline;text-underline-offset:3px}
+.shelfhead__all .ui-icon{width:16px;height:16px;transition:transform .2s}
+.shelfhead__all:hover .ui-icon{transform:translateX(3px)}
+[dir=rtl] .shelfhead__all:hover .ui-icon{transform:scale(-1,1) translateX(3px)}
+.shelfhead__live{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 var(--brand);animation:shelfhead-live 2s infinite}
+@keyframes shelfhead-live{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:560px){.shelfhead__all{font-size:0;gap:0}.shelfhead__all .ui-icon{width:22px;height:22px}}
+
+/* ---------- menu: a full-screen menu that unfolds like paper (with menu.js) ---------- */
+.menubtn{display:grid;place-items:center;width:44px;height:44px;margin-inline-end:-8px;border:0;border-radius:50%;background:none;color:var(--tx);cursor:pointer}
+.menubtn:hover{background:var(--fill)}
+.menubtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.menubtn .ui-icon{width:24px;height:24px}
+.menu{--menu-pad:clamp(20px,5vw,40px);position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0 var(--menu-pad) calc(28px + env(safe-area-inset-bottom));border:0;background:var(--bg);color:var(--tx);overflow-y:auto;overscroll-behavior:contain;perspective:1100px}
+.menu::backdrop{background:transparent}
+.menu[open]{animation:menu-drop .5s cubic-bezier(.2,.75,.25,1) both}
+.menu.is-closing{animation:menu-lift .42s cubic-bezier(.5,0,.75,0) .12s forwards}
+@keyframes menu-drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes menu-lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+.menu__fold{position:relative;transform-origin:50% 0;backface-visibility:hidden;animation:menu-fold-open .6s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(.1s + var(--i,0) * .07s)}
+.menu__fold::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgb(0 0 0 / .22),transparent 70%);opacity:0;animation:menu-shade .6s ease-out both;animation-delay:inherit}
+.menu.is-closing .menu__fold{animation:menu-fold-shut .3s cubic-bezier(.5,0,.75,0) forwards;animation-delay:calc((var(--n,5) - 1 - var(--i,0)) * .035s)}
+.menu.is-closing .menu__fold::after{animation:menu-shade-in .3s ease-in forwards;animation-delay:inherit}
+@keyframes menu-fold-open{from{opacity:0;transform:rotateX(-88deg)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes menu-fold-shut{to{opacity:0;transform:rotateX(-88deg)}}
+@keyframes menu-shade{from{opacity:1}to{opacity:0}}
+@keyframes menu-shade-in{to{opacity:1}}
+.menu__head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:8px 0;background:var(--bg)}
+.menu__links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px 0 18px;border-bottom:1px solid var(--line)}
+.menu__links a{display:flex;align-items:center;gap:10px;min-height:52px;padding:12px 14px;border-radius:14px;background:var(--fill);color:var(--tx);font:600 17px/1.2 var(--font-text);text-decoration:none;transition:background .15s,transform .15s}
+.menu__links a .ui-icon{width:18px;height:18px;color:var(--tx-3)}
+.menu__links a:hover{background:var(--fill-2)}
+.menu__links a:active{transform:scale(.98)}
+.menu__links a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.menu__links a[aria-current]{background:var(--ink-inverse);color:var(--on-inverse)}
+.menu__links a[aria-current] .ui-icon{color:var(--on-inverse)}
+.menu__sec{padding-top:22px}
+.menu__sec>h2{margin:0 0 12px;font:700 12px/1 var(--font-text);letter-spacing:.1em;text-transform:uppercase;color:var(--tx-3)}
+.menu__row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.menu__row>h2{margin:0}
+.menu--static{position:relative;inset:auto;display:block;height:auto;animation:none}
+html.menu-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.menu[open],.menu__fold,.menu__fold::after,.shelfhead__live{animation:none!important}}
+
 /* ---------- right to left (dir="rtl"): the layout uses start/end; these few things mirror by hand ---------- */
 [dir=rtl] .ui-icon--dir{scale:-1 1}
 [dir=rtl] .toploader{scale:-1 1}

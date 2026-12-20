@@ -1,6 +1,6 @@
 {
   "name": "@c9hariom/lantern",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "A calm, light design system: warm off-white, hairlines, one warm accent, light and dark themes. Plain CSS, with news, podcast, share and community components.",
   "license": "MIT",
   "type": "module",
@@ -12,6 +12,8 @@
     "share.js",
     "loader.js",
     "community.js",
+    "carousel.js",
+    "menu.js",
     "fonts",
     "icons",
     "README.md",

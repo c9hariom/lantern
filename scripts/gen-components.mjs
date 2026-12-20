@@ -356,6 +356,8 @@ addNews({ comp, I, extra, hv });
 // ---------------- Community (0.7) ----------------
 const { default: addCommunity } = await import(new URL('gen-community.mjs', import.meta.url).href);
 addCommunity({ comp, I, extra, hv });
+const { default: addNav } = await import(new URL('gen-nav.mjs', import.meta.url).href);
+addNav({ comp, I, extra, hv });
 
 for (const [name, c] of Object.entries(C)) {
   put(`components/${name}/preview.html`, `<!-- @dsCard group="${c.group}" height=${c.height} -->\n<div class="ds-root">\n${c.html}\n</div>\n`);

@@ -36,6 +36,8 @@ Or copy the files in:
 - `loader.js`: the slim loading bar at the top of the page: `Lantern.loader.start()` / `.done()`, or `data-auto` to run it on every page change of a server-rendered site.
 - `share.js`: wires up every ShareBar: the native share sheet where the browser has one, links for each service, and copy link. About 1 KB, no dependencies.
 - `community.js`: shape avatars, word counts and Load more for the community components. About 2 KB, no dependencies.
+- `carousel.js`: arrow buttons for the Carousel, shown only when there is more to see. Under 1 KB, no dependencies.
+- `menu.js`: opens and closes the full-screen Menu, with its paper fold. Under 1 KB, no dependencies.
 - `examples/index.html`: every component in both themes. Open it in a browser.
 
 To give one part of a page its own colour, set `--accent` and `--soft` to a hue pair: `style="--accent:var(--hue-teal);--soft:var(--hue-teal-soft)"`.
@@ -117,13 +119,13 @@ Short, warm and plain. Write sentences people can read in one breath: "Write it 
 | Group | Components |
 | --- | --- |
 | Actions | Button, IconButton, LinkActions |
-| Navigation | TopBar, TabBar, Chips, Segmented\*, CategoryTray\*, SearchBar\*, ThemeToggle, LangMenu, Footer, NewsDot |
+| Navigation | TopBar, TabBar, Menu (with `menu.js`), Chips, Segmented\*, CategoryTray\*, SearchBar\*, ThemeToggle, LangMenu, Footer, NewsDot |
 | Hero | Hero, AmountStepper\* |
 | Forms | FormCard, Fields, WordCount |
 | Content | TopicCard, OfferCard, Steps, ReadingCard |
 | Lists | ItemRow, RankList, Podium\*, Places, Ticker\*, RankTable, EmptyState, LoadMore |
 | Feedback | Toast, ShareMenu, Sheet, Consent\*, TopLoader\* (with `loader.js`), Prompt, Note, HelpBox |
-| News | StoryCard, StoryLead, StoryRow, FrontPage, MostRead, BreakingBar, ArticleHeader, ArticleBody, Sources, AuthorCard, MediaCard, Newsletter, Pager |
+| News | StoryCard, StoryLead, StoryRow, FrontPage, Carousel (with `carousel.js`), ShelfHead, MostRead, BreakingBar, ArticleHeader, ArticleBody, Sources, AuthorCard, MediaCard, Newsletter, Pager |
 | Podcast | ShowHeader, EpisodeCard, EpisodeList, VideoCard, AudioPlayer, Chapters |
 | Sharing | ShareBar (with `share.js`), FollowBar |
 | Community | ShapeAvatar, Reactions, Thread (with `community.js`) |
@@ -162,6 +164,21 @@ Added in 0.7, from Wish2God and Confess2God, for sites where strangers post and 
 <div class="paper"><textarea class="textarea" data-words="40"></textarea><span class="paper__count"></span></div>
 <a class="btn btn--ghost btn--sm loadmore" href="/wall?after=…" data-loadmore="#wall">Show more</a>
 <script src="community.js" defer></script>
+```
+
+## Menu and carousel
+
+Added in 0.8, from genznews:
+
+- **Menu:** on phones and tablets the TopBar keeps the wordmark and a `menubtn`; the Menu holds the rest. Don't repeat a section as a topic chip, and leave Home out.
+- **Carousel:** for browsing a row of cards. No autoplay; the arrows only show when there is more to see.
+- **ShelfHead:** one per front-page section, in that section's colour.
+
+```html
+<button class="menubtn" type="button" aria-label="Open menu" aria-haspopup="dialog" data-menu-open="site-menu">…</button>
+<dialog class="menu" id="site-menu" aria-label="Menu">…</dialog>
+<script src="carousel.js" defer></script>
+<script src="menu.js" defer></script>
 ```
 
 ## Licence

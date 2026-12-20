@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 (20 Dec 2026)
+
+Navigation and front-page pieces, from genznews.
+
+- Menu: a full-screen menu for phones and tablets, opened by a three-line `menubtn`. The sections sit in two columns of big tiles, then topics, language, theme and follow links. The sheet drops from the top while each `menu__fold` unfolds like folded paper, and folds back up to close; nothing moves with reduced motion. The new `menu.js` opens it as a modal dialog (focus stays inside, Esc closes it, the page stops scrolling).
+- Carousel: a row of cards that scrolls sideways, three across, two below 900px, and 82% wide on phones so the next one peeks in. The new `carousel.js` shows the arrow buttons only when there is more to see that way. No autoplay; works right to left.
+- ShelfHead: a front-page section heading, with a small kicker (and an optional pulsing live dot), a serif title, an "All …" link, and a line in the section's colour.
+- Icons: `menu`.
+
 ## 0.7.0 (19 Dec 2026)
 
 Community components, from Wish2God and Confess2God: what people say to each other, kept kind and anonymous.
